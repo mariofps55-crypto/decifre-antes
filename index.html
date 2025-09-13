@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Decifre Antes Que Ela Chegue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nosifer&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="icon" href="assets/images/icon-ela.png" type="image/png">
+  <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
+  <script src="script/main.js" defer></script>
+</head>
+<body>
+
+  <!-- 🎥 Vídeo de Introdução -->
+  <div id="introVideo">
+    <video id="videoIntro" width="100%" autoplay muted>
+      <source src="assets/video/intro.mp4" type="video/mp4">
+      Seu navegador não suporta vídeo.
+    </video>
+    <img src="assets/images/capa-intro.jpg" alt="Capa do vídeo" style="width:100%; display:block;">
+    <button onclick="startGameFromVideo()">Continuar</button>
+  </div>
+
+  <!-- 🕯️ Introdução do Jogo -->
+  <div id="intro">
+    <h1>Decifre Antes Que Ela Chegue</h1>
+    <p>Você encontrou um diário enterrado na floresta. A entidade acorda em 60 segundos...</p>
+    <p id="timer" style="font-size: 24px; color: #ff0000;"></p>
+    <button onclick="startGame()">Começar</button>
+  </div>
+
+  <!-- 🧩 Jogo Interativo -->
+  <div id="game">
+    <div class="question" id="q1">
+      <p>🔐 Desembaralhe: <strong>EALH EHTC EHT NMEON</strong></p>
+      <input type="text" id="a1" placeholder="Digite a frase correta">
+      <button onclick="checkAnswer1()">Enviar</button>
+      <button onclick="showHint()">Dica</button>
+      <p id="hint" style="display:none; color:#999;">É uma frase sobre a entidade...</p>
+    </div>
+
+    <div class="question" id="q2" style="display:none;">
+      <p>🪄 Qual objeto sela o poço?</p>
+      <button onclick="checkAnswer2('vela')">Vela</button>
+      <button onclick="checkAnswer2('espelho')">Espelho</button>
+      <button onclick="checkAnswer2('corda')">Corda</button>
+    </div>
+
+    <div class="question" id="q3" style="display:none;">
+      <p>🔊 O que ela está dizendo?</p>
+      <input type="text" id="a3" placeholder="Digite a frase ouvida">
+      <button onclick="checkAnswer3()">Enviar</button>
+    </div>
+  </div>
+
+  <!-- 💀 Jump Scare -->
+  <div id="scare">
+    <h2>💀 Ela está solta.</h2>
+    <img src="assets/images/aparicao-no-poco.jpg" alt="Entidade assustadora">
+    <audio id="scream">
+      <source src="assets/audio/monster-scream-aggressive.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- 🧠 Tela de Encerramento -->
+  <div id="end">
+    <h2>🧠 Você sobreviveu... por enquanto.</h2>
+    <p>Compartilhe seu resultado nos Stories e desafie seus amigos:</p>
+    <p><strong>Você escapou da entidade?</strong></p>
+    <p>Use as hashtags: <code>#ElaMeViu</code> ou <code>#EuSobrevivi</code></p>
+    <br>
+    <p>👤 Criado por <strong>Professor Lucas</strong></p>
+    <br>
+    <button onclick="resetGame()">Jogar novamente</button>
+  </div>
+
+</body>
+</html>
